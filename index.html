@@ -4,10 +4,26 @@
         <title>Kiet Nguyen Portfolio</title>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+        <script>
+            // Apply the saved theme before first paint so the page never flashes light.
+            (function () {
+                var theme = null;
+                try { theme = localStorage.getItem('theme'); } catch (e) {}
+                if (theme === 'dark' || (theme === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                }
+            })();
+        </script>
         <link rel="stylesheet" href="assets/css/main.css" />
+        <link rel="stylesheet" href="assets/css/dark.css" />
         <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
     </head>
     <body class="is-preload">
+        <!-- Light on / Light off -->
+        <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Turn lights off" title="Turn lights off">
+            <span class="fas fa-lightbulb" aria-hidden="true"></span>
+        </button>
+
         <!-- Wrapper -->
         <div id="wrapper" class="fade-in">
             <!-- Intro -->

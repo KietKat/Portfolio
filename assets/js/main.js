@@ -25,6 +25,32 @@
 			xxsmall:   [null,       '360px'    ]
 		});
 
+	// Light on / Light off.
+	// The inline script in <head> applies the saved theme before first paint;
+	// this keeps the button in sync and handles toggling.
+		var $themeToggle = $('#theme-toggle'),
+			root = document.documentElement;
+
+		function syncThemeToggle() {
+			var isDark = root.classList.contains('dark'),
+				label = isDark ? 'Turn lights on' : 'Turn lights off';
+
+			$themeToggle
+				.attr('aria-pressed', isDark ? 'true' : 'false')
+				.attr('aria-label', label)
+				.attr('title', label);
+		}
+
+		syncThemeToggle();
+
+		$themeToggle.on('click', function() {
+			var isDark = root.classList.toggle('dark');
+
+			try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+
+			syncThemeToggle();
+		});
+
 	/**
 	 * Applies parallax scrolling to an element's background image.
 	 * @return {jQuery} jQuery object.
