@@ -1,0 +1,103 @@
+/*
+	Profile header: photo on the left, name and intro on the right.
+	Layered on top of main.css's #intro styles.
+*/
+
+	#intro .profile {
+		display: flex;
+		align-items: center;
+		gap: 4rem;
+		width: 100%;
+		max-width: 64rem;
+		margin: 0 auto 3rem auto;
+		text-align: left;
+	}
+
+		#intro .profile-photo {
+			flex: 0 0 20rem;
+		}
+
+			#intro .profile-photo img {
+				display: block;
+				width: 100%;
+				height: auto;
+				aspect-ratio: 4 / 5;
+				object-fit: cover;
+				border-radius: 4px;
+				box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.45);
+			}
+
+		#intro .profile-text {
+			flex: 1 1 auto;
+			min-width: 0;
+		}
+
+			#intro .profile-text h1 {
+				font-size: 3.5rem;
+				margin-bottom: 1.5rem;
+			}
+
+			#intro .profile-text p {
+				font-size: 1.05rem;
+				line-height: 1.9;
+				text-align: left;
+				margin-top: 0;
+				margin-bottom: 1rem;
+			}
+
+				#intro .profile-text p:last-child {
+					margin-bottom: 0;
+				}
+
+	@media screen and (max-width: 1280px) {
+
+		#intro .profile {
+			gap: 3rem;
+		}
+
+			#intro .profile-photo {
+				flex-basis: 17rem;
+			}
+
+			#intro .profile-text h1 {
+				font-size: 3rem;
+			}
+
+	}
+
+	/* Stack: photo on top, text below, centered */
+	@media screen and (max-width: 980px) {
+
+		#intro .profile {
+			flex-direction: column;
+			gap: 2rem;
+			text-align: center;
+			margin-bottom: 2rem;
+		}
+
+			#intro .profile-photo {
+				flex-basis: auto;
+				width: 14rem;
+			}
+
+			#intro .profile-text p {
+				text-align: center;
+			}
+
+	}
+
+	@media screen and (max-width: 736px) {
+
+		#intro .profile-photo {
+			width: 11rem;
+		}
+
+		#intro .profile-text h1 {
+			font-size: 2.25rem;
+		}
+
+		#intro .profile-text p {
+			font-size: 0.95rem;
+		}
+
+	}
