@@ -30,8 +30,12 @@ nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-block:14px}nav a{display:inli
 h1{font-size:clamp(46px,7.4vw,92px);letter-spacing:-.03em}
 .lead{font-size:clamp(20px,2.3vw,27px);line-height:1.3;margin:20px 0 14px;max-width:24em}
 .hc .bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.ph{position:relative;align-self:end}
-.ph img{display:block;width:100%;max-height:640px;object-fit:cover;object-position:50% 20%;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent),linear-gradient(transparent,#000 14%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent),linear-gradient(transparent,#000 14%);mask-composite:intersect}
+.ph{align-self:center;padding-block:24px 48px}
+.me{display:block;position:relative;width:54%;margin:auto;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.me svg{margin:0;overflow:visible}.me:focus-visible{outline-offset:6px;border-radius:12px}
+.me span{position:absolute;left:50%;top:56%;translate:-50% -50%;padding:9px 18px;border-radius:6px;background:var(--dk);color:#fff;font-weight:600;font-size:16px;white-space:nowrap;visibility:hidden}.me.hid span{visibility:visible}.me.hid:hover span{background:#000}
+.ky{transform-origin:330px 800px}.hid .ky{transform:translateY(760px);transition:transform .28s ease-in}@media(hover:hover){.hid:hover .ky{transform:translateY(610px);transition:transform .25s ease-out}}.on .ky{animation:up .62s cubic-bezier(.2,.8,.3,1)}
+@keyframes up{0%{transform:translateY(760px)}55%{transform:scaleY(1.06)}78%{transform:scaleY(.985)}100%{transform:none}}
+.lg{margin-top:36px;text-align:center}.lg p{font-weight:600;font-size:15px;max-width:none}.lg ul{list-style:none;padding:0;margin:14px auto 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 34px}.lg li{margin:0;display:flex;align-items:center;gap:9px}.lg img{display:block;height:auto}.lg img[src*=star]{width:136px}.lg img[src*=vill]{width:118px}.lg img[src*=fries]{width:150px}.lg img[src*=ariz]{width:74px}.lg img[src*=mercor]{width:30px}.mc span{font:700 25px/1 "Familjen Grotesk",sans-serif;letter-spacing:-.02em}
 /* projects */
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;margin-bottom:36px}.head .t>*+*{margin-top:14px}
 .links{font-weight:600}
@@ -75,8 +79,8 @@ ul{margin:0;padding-left:1.1em;max-width:70ch}li+li{margin-top:8px}.flow li+li{m
 dl{margin:24px 0 0}dt{font-weight:600;margin-top:18px}dd{margin:2px 0 0;color:var(--soft)}
 footer{background:var(--lime);color:var(--dk);padding-block:clamp(48px,6vw,84px)}footer .w{display:grid;gap:18px}footer .mail{font:700 clamp(22px,4.6vw,46px)/1.1 "Familjen Grotesk",sans-serif;overflow-wrap:anywhere}footer .bs{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:860px){.head,.two{grid-template-columns:minmax(0,1fr);gap:28px}.idx{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}.flow li+li::before{left:20px;top:-22px;rotate:135deg}.job{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.hg{grid-template-columns:minmax(0,1fr);gap:0}.hc{padding-block:20px 8px}.ph img{max-height:360px;width:88%;margin:auto}nav{gap:0 18px}nav .r{margin-left:0}.idx{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){.hg{grid-template-columns:minmax(0,1fr);gap:0}.hc{padding-block:20px 8px}.ph{padding-block:20px 32px}.me{width:52%}nav{gap:0 18px}nav .r{margin-left:0}.idx{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.on .ky{animation:none}.hid .ky,.hid:hover .ky{transition:none}}
 #bulb{width:44px;height:44px;padding:0;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;border-radius:50%}#bulb:hover{background:#171a0d1f}#bulb svg{width:26px;height:26px;margin:0}#bulb .g{fill:#fff7b0}#bulb .y{opacity:1}[data-mode=dark] #bulb .g{fill:none}[data-mode=dark] #bulb .y{opacity:0}
 </style><script>try{if(localStorage.getItem('mode')==='dark')document.documentElement.dataset.mode='dark'}catch{}</script></head><body>
 <header class="hero"><div class="w">
@@ -85,7 +89,8 @@ footer{background:var(--lime);color:var(--dk);padding-block:clamp(48px,6vw,84px)
 <p class="lead">Data scientist working on causal inference, experiments and AI agents.</p>
 <p>I’m finishing an MS in Applied Statistics and Data Science at Villanova, graduating May 2027. Along the way I’ve forecast demand at FrieslandCampina and run A/B tests for Starbucks.</p>
 <div class="bs"><a class="btn f" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div></div>
-<div class="ph"><img src="profile.jpg" width="753" height="941" alt="Kyle Nguyen giving a thumbs up at NVIDIA GTC"></div></div>
+<div class="ph"><button class="me" id="me" type="button" aria-label="Hide Kyle’s photo"><svg viewBox="0 60 660 750" aria-hidden="true"><defs><clipPath id="disc"><circle cx="330" cy="480" r="320"/></clipPath><clipPath id="pop"><path d="M10 480A320 320 0 0 0 513 742.500H640V0H100V258A320 320 0 0 0 10 480Z"/></clipPath></defs><image href="wall.webp" width="660" height="825" clip-path="url(#disc)"/><circle cx="330" cy="480" r="320" fill="none" stroke="#171a0d" stroke-width="7"/><g clip-path="url(#pop)"><image class="ky" href="kyle.webp" width="640" height="800"/></g></svg><span>Click me</span></button><script>{const m=document.getElementById('me'),set=on=>{m.classList.toggle('hid',!on);m.classList.toggle('on',on);m.setAttribute('aria-label',on?'Hide Kyle’s photo':'Click me to show Kyle’s photo')};set(false);m.addEventListener('click',()=>set(m.classList.contains('hid')))}</script>
+<div class="lg"><p>Where I’ve worked</p><ul><li><img src="logos/frieslandcampina.png" alt="FrieslandCampina"></li><li class="mc"><img src="logos/mercor.png" alt=""><span>Mercor</span></li><li><img src="logos/villanova.png" alt="Villanova University"></li><li><img src="logos/starbucks.svg" alt="Starbucks"></li><li><img src="logos/arizona-state.png" alt="Arizona State University"></li></ul></div></div></div>
 </div></header>
 <main>
 <section id="work"><div class="w"><h2>Projects</h2><div class="idx"><div><h3><a href="#data-science">Data science</a></h3><ul><li><a href="#airbnb">Airbnb World Cup prices</a></li><li><a href="#housing">Housing price regression</a></li></ul></div><div><h3><a href="#agents">AI agents</a></h3><ul><li><a href="#causality">Causality AI</a></li><li><a href="#food">Campus food-sharing agent</a></li></ul></div><div><h3><a href="#ml">Machine learning</a></h3><ul><li><a href="#fraud">MultiDomainFraudNet</a></li><li><a href="#gemma">Gemma 2 translation</a></li></ul></div><div><h3><a href="#analytics">Analytics and reporting</a></h3><ul><li><a href="#dashboard">Executive dashboard</a></li></ul></div></div></div></section>
